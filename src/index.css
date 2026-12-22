@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ondel-ink: #1c2438;
+  --color-ondel-body: #3e4a62;
+  --color-ondel-muted: #5f6d88;
+  --color-ondel-blue: #345986;
+  --color-ondel-row: #e6eaf1;
+  --color-ondel-paper: #f6f7fa;
+  --color-ondel-surface: #eef1f6;
+  --color-ondel-haze: #8ba7d5;
+  --font-ruqaa: "Aref Ruqaa", serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --ink: #1c2438;
+  --body: #3e4a62;
+  --blue: #345986;
+  --row: #e6eaf1;
+  --stage-bg: linear-gradient(118deg, #d6cddc 0%, #c9c5d6 28%, #a9b2c8 62%, #97a7bd 100%);
+  --glass-bg: rgba(196, 208, 224, 0.28);
+  --glass-outline: rgba(255, 255, 255, 0.34);
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --u: 1px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-ruqaa {
+  font-family: "Aref Ruqaa", serif;
+}
+
+.font-sans-ar {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+/* Ondel Stage Background */
+.ondel-stage-bg {
+  background: var(--stage-bg);
+}
+
+/* Glass Card over WebGL canvas - intentionally no backdrop-filter per spec and perf */
+.ondel-glass {
+  background: rgba(212, 222, 236, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+}
+
+.ondel-glass-strong {
+  background: rgba(235, 240, 248, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.58);
+}
+
+/* Scroll reveal animations */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.72s var(--ease-calm), transform 0.72s var(--ease-calm);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keyframes */
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes modalIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerInRtl {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes menuDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-soft-float {
+  animation: softFloat 5.5s ease-in-out infinite;
+}
+
+.animate-modal-in {
+  animation: modalIn 0.34s var(--ease-calm) both;
+}
+
+.animate-drawer-rtl {
+  animation: drawerInRtl 0.36s var(--ease-calm) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out both;
+}
+
+.animate-menu-drop {
+  animation: menuDrop 0.25s var(--ease-calm) both;
+}
+
+/* Tabular figures for prices and telemetry */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible accessible focus ring */
+:focus-visible {
+  outline: 2px solid #345986;
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f6fa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bcc6d8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8e9db8;
+}
+
+/* Product card image hover zoom */
+.product-card-img {
+  transition: transform 0.65s var(--ease-calm);
+}
+
+.group:hover .product-card-img {
+  transform: scale(1.045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-soft-float,
+  .animate-modal-in,
+  .animate-drawer-rtl,
+  .animate-fade-in,
+  .animate-menu-drop {
+    animation: none !important;
+  }
+  .product-card-img {
+    transition: none !important;
+  }
+}
